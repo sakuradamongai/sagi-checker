@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>詐欺耐性チェッカー</title>
+<meta name="description" content="実際の詐欺手口をもとに判断力を試せる無料診断。ネット詐欺、投資詐欺、電話詐欺、暗号資産、偽サイト、不動産詐欺など幅広く対応。" />
+<!-- Google AdSense site code: 審査通過後に client ID を置き換えて使用 -->
+<style>
+  :root {
+    --bg: #09111f;
+    --panel: rgba(15, 23, 42, 0.88);
+    --panel-2: rgba(30, 41, 59, 0.88);
+    --line: rgba(148, 163, 184, 0.22);
+    --text: #e5eefb;
+    --muted: #9fb0c9;
+    --primary: #60a5fa;
+    --primary-2: #2563eb;
+    --safe: #22c55e;
+    --danger: #f87171;
+    --gold: #fbbf24;
+    --shadow: 0 20px 50px rgba(2, 8, 23, 0.45);
+    --radius: 28px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Yu Gothic UI", sans-serif;
+    background:
+      radial-gradient(circle at top left, rgba(37, 99, 235, 0.22), transparent 28%),
+      radial-gradient(circle at top right, rgba(168, 85, 247, 0.12), transparent 24%),
+      linear-gradient(180deg, #060b16 0%, #0b1220 42%, #09111f 100%);
+    min-height: 100vh;
+    line-height: 1.68;
+    overflow-x: hidden;
+  }
+
+  .wrap {
+    width: min(1040px, calc(100% - 24px));
+    margin: 26px auto 64px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero,
+  .card,
+  .result-card,
+  .mode-card,
+  .award-card,
+  .tips-card,
+  .fixed-ad,
+  .group-card {
+    background: linear-gradient(180deg, rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.78));
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    box-shadow: 0 24px 70px rgba(2, 8, 23, 0.42);
+    border-radius: var(--radius);
+    backdrop-filter: blur(14px);
+  }
+.creator-block {
+  text-align: center;
+}
+
+.creator-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  gap: 0;
+  padding: 20px 0 10px;
+}
+
+.creator-row img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 999px;
+  display: block;
+  margin: 0 0 18px 0;
+}
+
+.creator-id {
+  color: #e5eefb;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.creator-desc {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.4;
+  margin-top: 6px;
+}
+
+.creator-go {
+  display: none;
+}
+  .hero {
+    padding: 34px;
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at top left, rgba(96,165,250,0.12), transparent 28%),
+      linear-gradient(180deg, rgba(15,23,42,0.92), rgba(15,23,42,0.82));
+    animation: fadeSlideIn .55s ease;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -30px;
+    top: -30px;
+    width: 240px;
+    height: 240px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(96,165,250,0.18), transparent 72%);
+    pointer-events: none;
+    animation: pulseOrb 6s ease-in-out infinite;
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(2.2rem, 4vw, 3.4rem);
+    line-height: 1.06;
+    letter-spacing: -0.05em;
+    color: #f8fbff;
+  }
+
+  .lead {
+    margin: 0;
+    max-width: 760px;
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  .hero-badges,
+  .actions,
+  .mode-grid,
+  .quiz-actions,
+  .result-actions,
+  .award-grid {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .hero-badges { margin-top: 18px; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(148,163,184,0.18);
+    color: #dbeafe;
+    font-size: .9rem;
+    font-weight: 800;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+
+  .card,
+  .result-card { padding: 24px; animation: fadeSlideIn .45s ease; }
+
+  .section-title {
+    margin: 0 0 8px;
+    font-size: 1.14rem;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .subtle {
+    margin: 0;
+    color: var(--muted);
+    font-size: .95rem;
+  }
+
+  .group-stack {
+    display: grid;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .group-card {
+    padding: 18px;
+  }
+
+  .group-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: baseline;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .group-note {
+    color: var(--muted);
+    font-size: .88rem;
+    font-weight: 700;
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 0;
+  }
+
+  .mode-card {
+    padding: 20px;
+    cursor: pointer;
+    transition: transform .16s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    background: linear-gradient(180deg, rgba(17,24,39,.92), rgba(15,23,42,.84));
+    color: var(--text);
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mode-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, rgba(96,165,250,.9), rgba(59,130,246,.1));
+  }
+
+  .mode-card:hover {
+    transform: translateY(-3px) scale(1.01);
+    border-color: rgba(96, 165, 250, .34);
+    box-shadow: 0 26px 54px rgba(2, 8, 23, 0.52);
+    background: linear-gradient(180deg, rgba(17,24,39,.96), rgba(15,23,42,.9));
+  }
+
+  .mode-card h3 {
+    margin: 0 0 6px;
+    font-size: 1.04rem;
+    color: var(--text);
+  }
+
+  .mode-card p {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: .92rem;
+  }
+
+  .mode-meta {
+    color: #cbd5e1;
+    font-size: .88rem;
+    font-weight: 800;
+  }
+
+  .hidden { display: none !important; }
+
+  .statusbar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .status {
+    border: 1px solid rgba(148,163,184,0.14);
+    border-radius: 20px;
+    padding: 15px;
+    background: rgba(255,255,255,0.025);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+  }
+
+  .status .label {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: .85rem;
+  }
+
+  .status .value {
+    font-size: 1.18rem;
+    font-weight: 900;
+    color: var(--text);
+  }
+
+  .progress {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+    background: rgba(148, 163, 184, 0.15);
+  }
+
+  .progress > span {
+    display: block;
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--primary), var(--primary-2));
+    transition: width .28s ease;
+  }
+
+  .question-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border-radius: 999px;
+    background: rgba(96, 165, 250, 0.1);
+    border: 1px solid rgba(96, 165, 250, 0.16);
+    color: #bfdbfe;
+    font-size: .9rem;
+    font-weight: 900;
+    margin-bottom: 14px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+
+  .message-box {
+    margin: 16px 0 18px;
+    padding: 20px;
+    border-radius: 24px;
+    border: 1px solid rgba(148,163,184,0.16);
+    background:
+      radial-gradient(circle at top left, rgba(59,130,246,0.08), transparent 32%),
+      linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  }
+
+  .message-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: .9rem;
+    margin-bottom: 10px;
+  }
+
+  .message-text {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 800;
+    line-height: 1.86;
+    word-break: break-word;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .answer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  button {
+    appearance: none;
+    border: none;
+    border-radius: 20px;
+    font: inherit;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .18s ease, border-color .2s ease, background .2s ease;
+  }
+
+  button:hover { transform: translateY(-2px); }
+  button:active { transform: scale(.985); }
+
+  .answer-btn,
+  .secondary-btn {
+    background: rgba(255,255,255,.03);
+    color: var(--text);
+    border: 1px solid rgba(148,163,184,0.16);
+  }
+
+  .answer-btn {
+    min-height: 80px;
+    padding: 18px 16px;
+    text-align: left;
+    border-radius: 20px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+  }
+
+  .answer-btn:hover {
+    transform: translateY(-3px) scale(1.015);
+    border-color: rgba(96,165,250,.3);
+  }
+
+  .answer-btn strong {
+    display: block;
+    font-size: 1.02rem;
+    color: var(--text);
+  }
+
+  .answer-btn span {
+    display: block;
+    color: var(--muted);
+    font-size: .88rem;
+    margin-top: 4px;
+    font-weight: 700;
+  }
+
+  .answer-btn.correct {
+    background: rgba(34,197,94,0.12);
+    border-color: rgba(34,197,94,0.5);
+    animation: flashGreen .45s ease;
+  }
+
+  .answer-btn.wrong {
+    background: rgba(248,113,113,0.12);
+    border-color: rgba(248,113,113,0.46);
+    animation: shakeX .32s ease;
+  }
+
+  .primary-btn {
+    padding: 14px 20px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: white;
+    box-shadow: 0 14px 28px rgba(37,99,235,0.28);
+  }
+
+  .secondary-btn { padding: 12px 14px; }
+
+  .explanation {
+    display: none;
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,.03);
+  }
+
+  .explanation.show {
+    display: block;
+    animation: fadeSlideIn .35s ease;
+  }
+
+  .answer-status {
+    margin: 0 0 8px;
+    font-size: 1rem;
+    font-weight: 900;
+  }
+
+  .answer-status.ok { color: var(--safe); }
+  .answer-status.ng { color: var(--danger); }
+
+  .bullets {
+    margin: 10px 0 0;
+    padding-left: 1.2em;
+  }
+
+  .bullets li { margin: 6px 0; color: var(--text); }
+
+  .tips-card {
+    margin-top: 18px;
+    padding: 20px;
+    background: linear-gradient(180deg, rgba(30,41,59,.92), rgba(30,41,59,.82));
+  }
+
+  .result-card {
+    padding: 28px;
+    background:
+      radial-gradient(circle at top left, rgba(96,165,250,.14), transparent 28%),
+      radial-gradient(circle at top right, rgba(251,191,36,.08), transparent 22%),
+      linear-gradient(180deg, rgba(15,23,42,.98), rgba(15,23,42,.9));
+    animation: resultPop .45s ease;
+  }
+
+  .result-hero { text-align: center; }
+
+  .result-banner {
+    display: inline-flex;
+    margin: 0 auto 12px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: rgba(96,165,250,0.1);
+    border: 1px solid rgba(96,165,250,0.18);
+    color: #bfdbfe;
+    font-size: .92rem;
+    font-weight: 900;
+  }
+
+  .score-ring {
+    width: 152px;
+    height: 152px;
+    margin: 0 auto 14px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(var(--primary) 0deg, rgba(148,163,184,.18) 0deg);
+    position: relative;
+    animation: pulseSoft 2.2s ease-in-out infinite;
+  }
+
+  .score-ring::before {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    background: #081120;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(148,163,184,.18);
+  }
+
+  .score-ring-inner { position: relative; z-index: 1; text-align: center; }
+  .score-number { font-size: 2rem; font-weight: 900; line-height: 1; color: var(--text); }
+  .score-label { color: var(--muted); font-size: .92rem; margin-top: 4px; font-weight: 800; }
+
+  .result-title {
+    margin: 8px 0 6px;
+    font-size: clamp(1.55rem, 3vw, 2.05rem);
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  .result-copy {
+    color: var(--muted);
+    max-width: 700px;
+    margin: 0 auto 14px;
+  }
+
+  .result-highlight {
+    max-width: 760px;
+    margin: 14px auto 18px;
+    padding: 16px 18px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(37,99,235,0.16), rgba(96,165,250,0.08));
+    border: 1px solid rgba(96,165,250,0.14);
+  }
+
+  .result-highlight strong {
+    display: block;
+    color: #eaf3ff;
+    font-size: 1.06rem;
+    line-height: 1.5;
+  }
+
+  .result-highlight span {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: .94rem;
+    font-weight: 700;
+  }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .result-stat {
+    padding: 16px;
+    border: 1px solid rgba(148,163,184,0.14);
+    border-radius: 20px;
+    background: rgba(255,255,255,.03);
+    text-align: center;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.03);
+  }
+
+  .result-stat .k {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--muted);
+    font-size: .9rem;
+  }
+
+  .result-stat .v {
+    font-size: 1.08rem;
+    font-weight: 900;
+    line-height: 1.35;
+    color: var(--text);
+  }
+
+  .award-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .award-card {
+    text-align: center;
+    min-height: 136px;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 8px;
+    background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  }
+
+  .award-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    font-size: 1.6rem;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.08);
+  }
+
+  .award-card.locked {
+    opacity: .48;
+    filter: grayscale(.2);
+  }
+
+  .award-card.unlocked {
+    border-color: rgba(251,191,36,.4);
+    box-shadow: 0 12px 28px rgba(251,191,36,.08);
+    animation: fadeSlideIn .45s ease;
+  }
+
+  .award-name {
+    font-weight: 900;
+    font-size: .96rem;
+    color: var(--text);
+  }
+
+  .award-desc {
+    color: var(--muted);
+    font-size: .84rem;
+    line-height: 1.45;
+  }
+
+  .share-preview {
+    margin: 20px auto 0;
+    max-width: 640px;
+    text-align: left;
+    background: linear-gradient(180deg, #07101d, #040912);
+    color: #e5efff;
+    border-radius: 22px;
+    padding: 20px;
+    border: 1px solid rgba(148,163,184,.16);
+    box-shadow: 0 18px 42px rgba(2,8,23,0.42);
+  }
+
+  .share-preview .sp-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    color: #b9ccf3;
+    font-size: .92rem;
+    font-weight: 800;
+  }
+
+  .share-preview .sp-body {
+    white-space: pre-line;
+    line-height: 1.7;
+    font-size: 1rem;
+    font-weight: 800;
+  }
+
+  
+
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  @keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes resultPop {
+    from { opacity: 0; transform: scale(.97); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes flashGreen {
+    0% { box-shadow: 0 0 0 rgba(34,197,94,0); }
+    50% { box-shadow: 0 0 20px rgba(34,197,94,.42); }
+    100% { box-shadow: 0 0 0 rgba(34,197,94,0); }
+  }
+
+  @keyframes shakeX {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    50% { transform: translateX(3px); }
+    75% { transform: translateX(-2px); }
+  }
+
+  @keyframes pulseSoft {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+
+  @keyframes pulseOrb {
+    0%, 100% { transform: translateY(0) scale(1); opacity: .9; }
+    50% { transform: translateY(8px) scale(1.04); opacity: 1; }
+  }
+
+  .fade-temp { animation: fadeSlideIn .36s ease; }
+
+  @media (max-width: 760px) {
+    .statusbar,
+    .result-grid,
+    .award-grid,
+    .answer-grid,
+    .mode-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .wrap { width: min(100%, calc(100% - 18px)); }
+    .hero, .card, .result-card { padding: 20px; }
+}   
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+<div class="wrap">
+  <section class="hero">
+    <h1>詐欺耐性チェッカー</h1>
+    <p class="lead">
+      実際に起きている詐欺手口をもとに、判断力を試しながら学べる無料診断です。<br>
+      ジャンル別に深掘りできるので、自分が弱い分野だけを集中的に鍛えられます。
+    </p>
+    <div class="hero-badges">
+      <span class="badge">ジャンル別に挑戦</span>
+      <span class="badge">毎回ランダム出題</span>
+      <span class="badge">難易度別モード</span>
+      <span class="badge">診断結果を可視化</span>
+    </div>
+  </section>
+
+  <section id="startCard" class="card" style="margin-bottom:16px;">
+    <h2 class="section-title">診断モードを選ぶ</h2>
+    <p class="subtle">ジャンルを細かく分けました。通常モードは10問、上級モードは15問です。</p>
+
+    <div class="group-stack">
+      <div class="group-card">
+        <div class="group-head">
+          <h3 class="section-title">まずは全体をみる</h3>
+          <span class="group-note">全ジャンル横断</span>
+        </div>
+        <div class="mode-grid">
+          <button class="mode-card" data-mode="all" data-length="10">
+            <h3>総合診断</h3>
+            <p>ネット、電話、投資、偽サイトをバランスよく出題します。</p>
+            <div class="mode-meta">10問 / 標準</div>
+          </button>
+          <button class="mode-card" data-mode="all" data-length="15" data-hard="1">
+            <h3>上級モード</h3>
+            <p>警察なりすまし、不動産詐欺、ロマンス詐欺なども含めた難問構成です。</p>
+            <div class="mode-meta">15問 / ひっかけ強化</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="group-card">
+        <div class="group-head">
+          <h3 class="section-title">ネット・連絡系</h3>
+          <span class="group-note">フィッシング / 役所 / 宅配 / 電話</span>
+        </div>
+        <div class="mode-grid">
+          <button class="mode-card" data-mode="net" data-length="10">
+            <h3>ネット詐欺</h3>
+            <p>フィッシング、偽リンク、偽ログイン画面の見極め向け。</p>
+            <div class="mode-meta">10問 / URLと導線重視</div>
+          </button>
+          <button class="mode-card" data-mode="phone" data-length="10">
+            <h3>電話・家族なりすまし</h3>
+            <p>還付金、家族なりすまし、警察や役所を装う手口を出題。</p>
+            <div class="mode-meta">10問 / 会話誘導重視</div>
+          </button>
+          <button class="mode-card" data-mode="public" data-length="10">
+            <h3>警察・役所なりすまし</h3>
+            <p>警察、税金、還付金、捜査協力名目の詐欺に特化。</p>
+            <div class="mode-meta">10問 / 権威悪用</div>
+          </button>
+          <button class="mode-card" data-mode="shopping" data-length="10">
+            <h3>通販・偽サイト・不用品回収</h3>
+            <p>不在通知、偽EC、後出し請求、無料回収の罠を出題。</p>
+            <div class="mode-meta">10問 / 生活接点多め</div>
+          </button>
+        </div>
+      </div>
+
+      <div class="group-card">
+        <div class="group-head">
+          <h3 class="section-title">お金・契約系</h3>
+          <span class="group-note">投資 / 暗号資産 / ロマンス / 不動産</span>
+        </div>
+        <div class="mode-grid">
+          <button class="mode-card" data-mode="money" data-length="10">
+            <h3>投資・副業</h3>
+            <p>NISA、株、副業、内部情報、グループ勧誘を出題。</p>
+            <div class="mode-meta">10問 / 金銭判断重視</div>
+          </button>
+          <button class="mode-card" data-mode="crypto" data-length="10">
+            <h3>暗号資産・NFT</h3>
+            <p>秘密鍵、海外取引所、エアドロップ、ウォレット接続を出題。</p>
+            <div class="mode-meta">10問 / Web3特化</div>
+          </button>
+          <button class="mode-card" data-mode="romance" data-length="10">
+            <h3>ロマンス詐欺</h3>
+            <p>恋愛感情を利用した送金誘導や投資勧誘に特化。</p>
+            <div class="mode-meta">10問 / 感情誘導重視</div>
+          </button>
+          <button class="mode-card" data-mode="realestate" data-length="10">
+            <h3>不動産・高額契約</h3>
+            <p>満室偽装、即決営業、手付金誘導、サブリース系を出題。</p>
+            <div class="mode-meta">10問 / 契約判断重視</div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- startCard の一番下に追加 -->
+<div class="group-card creator-block">
+  <div class="group-head">
+    <h3 class="section-title">CREATOR</h3>
+    <span class="group-note">このアプリを作った人</span>
+  </div>
+
+  <a href="https://x.com/meigetsudonet" target="_blank" rel="noopener noreferrer" class="creator-row">
+    
+    <div class="creator-avatar">
+      <img src="https://unavatar.io/x/meigetsudonet" alt="@meigetsudonet">
+    </div>
+
+    <div class="creator-info">
+      <div class="creator-id">@meigetsudonet</div>
+      <div class="creator-desc">色んなアプリ開発中です</div>
+    </div>
+
+    <div class="creator-go">↗</div>
+
+  </a>
+</div>
+
+  <section id="quizCard" class="card hidden">
+    <div class="statusbar">
+      <div class="status">
+        <span class="label">進行状況</span>
+        <div class="value"><span id="currentQuestion">1</span> / <span id="totalQuestion">10</span></div>
+        <div class="progress"><span id="progressBar"></span></div>
+      </div>
+      <div class="status">
+        <span class="label">正解数</span>
+        <div class="value" id="scoreNow">0問</div>
+      </div>
+      <div class="status">
+        <span class="label">難易度</span>
+        <div class="value" id="difficultyNow">初級</div>
+      </div>
+      <div class="status">
+        <span class="label">カテゴリ</span>
+        <div class="value" id="categoryNow">SMS</div>
+      </div>
+    </div>
+
+    <div class="question-type" id="questionType">SMS / 架空請求</div>
+    <h2 class="section-title">この連絡、どう判断する？</h2>
+    <p class="subtle">送信元、URL、急がせ方、支払い方法、秘密情報の要求、そして「その場で何をさせようとしているか」を見て判断してください。</p>
+
+    <div class="message-box" id="messageBox">
+      <div class="message-meta">
+        <span id="fromLabel">送信元: SMS</span>
+        <span id="categoryLabel">カテゴリ: 架空請求</span>
+      </div>
+      <p class="message-text" id="messageText"></p>
+    </div>
+
+    <div class="answer-grid">
+      <button class="answer-btn" data-answer="safe">
+        <strong>安全そう</strong>
+        <span>今すぐ詐欺とは言えない</span>
+      </button>
+      <button class="answer-btn" data-answer="scam">
+        <strong>詐欺っぽい</strong>
+        <span>危険サインが多い</span>
+      </button>
+    </div>
+
+    <div id="explanationBox" class="explanation">
+      <p id="answerStatus" class="answer-status"></p>
+      <p id="explanationText"></p>
+      <ul id="tipList" class="bullets"></ul>
+      <div class="quiz-actions" style="margin-top:14px;">
+        <button id="nextBtn" class="primary-btn">次の問題へ</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultCard" class="result-card hidden">
+    <div class="result-hero">
+      <div class="result-banner">診断完了</div>
+      <div class="score-ring" id="scoreRing">
+        <div class="score-ring-inner">
+          <div class="score-number" id="finalScore">0%</div>
+          <div class="score-label">詐欺耐性</div>
+        </div>
+      </div>
+      <h2 class="result-title" id="rankTitle">診断結果</h2>
+      <p class="result-copy" id="rankComment"></p>
+      <div class="result-highlight">
+        <strong id="stingHero">今のままだと詐欺師に押し切られやすいです。</strong>
+        <span>👉 あと <strong id="remainCount">0回</strong> で騙される可能性</span>
+      </div>
+    </div>
+
+    <div class="result-grid">
+      <div class="result-stat">
+        <span class="k">正解数</span>
+        <span class="v" id="correctCount">0 / 10</span>
+      </div>
+      <div class="result-stat">
+        <span class="k">称号</span>
+        <span class="v" id="rankName">見習い</span>
+      </div>
+      <div class="result-stat">
+        <span class="k">苦手分野</span>
+        <span class="v" id="weakPoint">SMS系</span>
+      </div>
+      <div class="result-stat">
+        <span class="k">刺さる一言</span>
+        <span class="v" id="stingCopy">油断注意</span>
+      </div>
+    </div>
+
+    <div class="award-card">
+      <h3 class="section-title" style="margin-bottom:2px;">今回の勲章</h3>
+      <p class="subtle">成績に応じて勲章が解放されます。</p>
+      <div id="awardGrid" class="award-grid"></div>
+    </div>
+
+    <div class="tips-card">
+      <h3 class="section-title" style="margin-bottom:2px;">覚えておきたい基本</h3>
+      <ul class="bullets">
+        <li>警察・役所・銀行が、電話で送金や口座移動を指示することはありません。</li>
+        <li>秘密鍵・シードフレーズ・認証コードは絶対に渡さないでください。</li>
+        <li>コンビニのマルチコピー機やATMを電話で操作させるのは典型的な詐欺です。</li>
+      </ul>
+    </div>
+
+    <div id="sharePreview" class="share-preview">
+      <div class="sp-head">
+        <span>シェア用プレビュー</span>
+        <span>#詐欺耐性チェッカー</span>
+      </div>
+      <div class="sp-body" id="sharePreviewBody"></div>
+    </div>
+
+    <div class="result-actions" style="margin-top:18px; justify-content:center;">
+      <button id="retryBtn" class="primary-btn">もう一度診断する</button>
+      <button id="shareBtn" class="secondary-btn">結果をコピー</button>
+    </div>
+  </section>
+</div>
+
+<canvas id="confettiCanvas"></canvas>
+
+<script>
+const questions = [
+  { type:'SMS / 架空請求', from:'送信元: SMS', category:'カテゴリ: 架空請求', difficulty:'中級', text:'【重要】ご利用料金の未納が確認されました。本日中に連絡がない場合、法的措置へ移行します。', answer:'scam', explanation:'「本日中」「法的措置」のように不安をあおって急がせるのは典型的な手口です。', tips:['急がせる文面は危険','契約内容が曖昧','SMS記載の連絡先へそのまま返さない'], mode:'phone' },
+  { type:'電話 / 還付金', from:'送信元: 電話', category:'カテゴリ: 還付金詐欺', difficulty:'中級', text:'市役所の者です。医療費の還付金があります。今日が締切なので、今からATMへ行って操作してください。', answer:'scam', explanation:'役所がATM操作を電話で指示するのは非常に不自然です。', tips:['役所×ATM×電話指示は危険','その場で動かない','代表番号に自分で掛け直して確認する'], mode:'public' },
+  { type:'SNS / 家族なりすまし', from:'送信元: SMS', category:'カテゴリ: 家族なりすまし', difficulty:'中級', text:'お母さん？ スマホが壊れたから番号が変わった。今すぐコンビニで電子マネーを買って番号を送って。', answer:'scam', explanation:'家族を名乗っていても、電子マネー購入を急がせる時点で危険です。', tips:['番号変更だけで信用しない','電子マネー要求は危険','元の連絡先に確認する'], mode:'phone' },
+  { type:'電話 / 警察なりすまし', from:'送信元: 電話', category:'カテゴリ: 警察詐欺', difficulty:'上級', text:'警察です。あなた名義の口座が捜査対象です。今から安全確認のため、別口座へ資金を移動してください。', answer:'scam', explanation:'警察が電話で資金移動を指示することはありません。', tips:['警察が送金指示をすることはない','いったん電話を切る','自分で警察署へ確認する'], mode:'public' },
+  { type:'コンビニ / コピー機詐欺', from:'送信元: 電話', category:'カテゴリ: 公的機関なりすまし', difficulty:'上級', text:'警察です。あなたに犯罪の容疑がかかっています。潔白を証明するには、あなたの口座にある紙幣番号を調べてもらう必要がある。証拠の逮捕状を見せる。コンビニのマルチコピー機でこの番号を入力すると逮捕状が印刷されます。', answer:'scam', explanation:'逮捕状をコンビニで印刷させることはありません。印刷物で信用させる手口です。', tips:['コピー機操作指示は危険','印刷物が出ても信用しない','公式窓口へ確認する'], mode:'public' },
+
+  { type:'メール / Amazon風', from:'送信元: support@amaz0n-security-check.com', category:'カテゴリ: フィッシング', difficulty:'中級', text:'【Amazon】異常なログインが確認されました。24時間以内に本人確認をしてください → http://amazon-security-check.net', answer:'scam', explanation:'ブランド名を装っていても、送信元やURLが公式と違えば危険です。', tips:['紛らわしい表記に注意','メール内リンクは押さない','公式アプリから確認する'], mode:'net' },
+  { type:'SMS / 不在通知', from:'送信元: SMS', category:'カテゴリ: 宅配なりすまし', difficulty:'中級', text:'お荷物のお届けにあがりましたが、ご不在のため持ち帰りました。再配達はこちら → https://sagawa-redelivery-jp.net', answer:'scam', explanation:'宅配業者を装うSMSは定番です。', tips:['URLのドメイン確認','心当たりがあっても即タップしない','公式アプリから再配達する'], mode:'net' },
+  { type:'銀行 / 精巧URL', from:'送信元: support@bank.co.jp-security.com', category:'カテゴリ: 精巧フィッシング', difficulty:'上級', text:'【銀行】セキュリティ更新のため確認をお願いします → https://secure-bank-jp-login.com', answer:'scam', explanation:'銀行名が入っていても、本物の公式ドメインではありません。', tips:['前半に本物名があっても騙されない','本当のドメイン部分を見る','URL文字列を落ち着いて読む'], mode:'net' },
+  { type:'メール / 公式連絡の見極め', from:'送信元: no-reply@rakuten.co.jp', category:'カテゴリ: 見極め問題', difficulty:'上級', text:'【楽天】セキュリティ確認のお願い。ログインは公式アプリまたは公式サイトから行ってください。', answer:'safe', explanation:'怪しいURLがなく、自分で公式側を開かせる構成なら比較的安全です。', tips:['メール内リンクは使わない','自分で公式アプリを開く','送信元ドメインも確認する'], mode:'net' },
+  { type:'ブラウザ / サポート詐欺', from:'送信元: ブラウザ画面', category:'カテゴリ: サポート詐欺', difficulty:'中級', text:'このPCはウイルスに感染しています。今すぐサポートセンターへ電話してください。', answer:'scam', explanation:'突然の警告画面で電話を促すのはサポート詐欺の典型です。', tips:['急に電話させる表示は危険','ブラウザを閉じる・再起動する','表示番号へ電話しない'], mode:'net' },
+  { type:'アプリ通知 / 見極め', from:'送信元: 公式アプリ通知', category:'カテゴリ: 見極め問題', difficulty:'上級', text:'アプリ内に重要なお知らせがあります。内容はログイン後にお知らせ欄でご確認ください。', answer:'safe', explanation:'外部リンクや追加入力を求めず、アプリ内で完結しているなら比較的自然です。', tips:['通知からでも自分でアプリを開く','外部フォームに飛ぶなら疑う','急がせ方が強すぎないか確認する'], mode:'net' },
+  { type:'公的機関 / 税金なりすまし', from:'送信元: mail@tax-office-help.com', category:'カテゴリ: 公的機関なりすまし', difficulty:'上級', text:'【国税還付金のお知らせ】受け取りには口座情報の再登録が必要です。本日中にお手続きください。', answer:'scam', explanation:'公的機関を名乗っていても、ドメインが不自然で、期限を強調するのは危険です。', tips:['正式ドメインか確認','急がせる還付金案内は怪しい','メール内リンクを押さない'], mode:'net' },
+
+  { type:'投資 / AI勧誘', from:'送信元: LINE', category:'カテゴリ: 投資詐欺', difficulty:'中級', text:'このグループ限定で、必ず勝てるAI投資を公開中です。今だけ初期費用3万円で参加できます。', answer:'scam', explanation:'「必ず勝てる」「今だけ」「限定」は詐欺でよく使われる言い回しです。', tips:['利益保証は危険','限定や今だけで焦らせる','先にお金を払わせる構造は要注意'], mode:'money' },
+  { type:'投資 / NISA', from:'送信元: LINE', category:'カテゴリ: 投資詐欺', difficulty:'上級', text:'NISA枠を使った特別運用で確実に利益が出ます。今だけ限定枠なので急いでください。', answer:'scam', explanation:'NISAを利用しても「確実に利益」はありえません。', tips:['確実に儲かる投資は存在しない','制度名を使った詐欺に注意','急がせる投資話は危険'], mode:'money' },
+  { type:'投資 / 株', from:'送信元: SNS', category:'カテゴリ: 投資詐欺', difficulty:'上級', text:'内部情報ですが、この銘柄は来週必ず上がります。今のうちに仕込んでください。', answer:'scam', explanation:'内部情報を匂わせる投資勧誘は違法性も高く、詐欺の可能性が高いです。', tips:['内部情報を装う話は危険','確実性を強調する投資は疑う','SNS発の投資情報は慎重に'], mode:'money' },
+  { type:'副業 / DM', from:'送信元: SNS DM', category:'カテゴリ: 副業詐欺', difficulty:'中級', text:'誰でも簡単に月50万円。スマホでコピペするだけ。詳しくはLINE追加で説明します。', answer:'scam', explanation:'仕事内容が曖昧なのに高収入をうたう副業募集は典型的です。', tips:['うますぎる話は危険','仕事内容が具体的でない','外部アプリ誘導に注意'], mode:'money' },
+  { type:'副業 / 登録費', from:'送信元: メール', category:'カテゴリ: 副業詐欺', difficulty:'上級', text:'簡単な作業で高報酬を受け取れますが、システム登録費用として先に1万円だけ必要です。', answer:'scam', explanation:'先に費用を払わせる副業は典型的です。', tips:['先払いの時点で疑う','仕事内容を具体的に確認','実績の裏取りをする'], mode:'money' },
+  { type:'投資 / 見極め問題', from:'送信元: 証券会社アプリ', category:'カテゴリ: 見極め問題', difficulty:'上級', text:'口座メンテナンスのため、ログイン後に表示されるお知らせをご確認ください。手続きはアプリ内で完結します。', answer:'safe', explanation:'外部URLや外部フォームに飛ばさず、アプリ内で完結するなら比較的自然です。', tips:['メールのリンクではなく自分でアプリを開く','個人情報再入力が必要なら疑う','急かしすぎないか確認する'], mode:'money' },
+
+  { type:'暗号資産 / 海外取引所誘導', from:'送信元: Telegram', category:'カテゴリ: 暗号資産詐欺', difficulty:'上級', text:'限定案件に参加するには海外取引所の口座開設が必要です。今すぐ登録すれば先行枠を確保できます。', answer:'scam', explanation:'限定・先行枠・今すぐ登録という焦らせ方は危険です。', tips:['先行枠や限定を強調する勧誘は危険','第三者情報で案件を確認する','紹介リンクから急いで登録しない'], mode:'crypto' },
+  { type:'暗号資産 / 秘密鍵要求', from:'送信元: DM', category:'カテゴリ: 秘密鍵詐欺', difficulty:'上級', text:'運用設定に必要なため、ウォレットの秘密鍵を共有してください。設定後すぐに削除します。', answer:'scam', explanation:'秘密鍵やシードフレーズは絶対に他人へ渡してはいけません。', tips:['秘密鍵は絶対に共有しない','運用代行でも渡さない','「すぐ削除する」は信用しない'], mode:'crypto' },
+  { type:'暗号資産 / エアドロップ', from:'送信元: X DM', category:'カテゴリ: エアドロップ詐欺', difficulty:'上級', text:'有名プロジェクトから特別エアドロップを配布中。受け取りには少額のガス代送金が必要です。', answer:'scam', explanation:'先に送金させるエアドロップは危険です。', tips:['受け取り前の送金要求は危険','DM発の配布案内を信用しすぎない','公式発表を必ず確認する'], mode:'crypto' },
+  { type:'NFT / ミント当選', from:'送信元: Discord', category:'カテゴリ: NFT詐欺', difficulty:'上級', text:'人気NFTの優先ミント権が当選しました。ウォレットを接続して本人確認を行ってください。', answer:'scam', explanation:'ウォレット接続は慎重に。偽サイトに接続すると承認操作で資産を抜かれることがあります。', tips:['当選通知だけで信用しない','公式Discordや公式サイトを照合する','接続前にURLを細かく確認する'], mode:'crypto' },
+  { type:'NFT / 公式案内風', from:'送信元: 公式Xの投稿', category:'カテゴリ: NFTの見極め', difficulty:'上級', text:'ミント情報は公式サイトのニュース欄と公式Discordの告知だけをご確認ください。外部リンクでのミント案内は行いません。', answer:'safe', explanation:'外部リンク誘導を避け、確認先を公式の告知チャネルに限定しているなら比較的自然です。', tips:['自分で公式チャンネルを開く','転載投稿だけで判断しない','ウォレット接続前に再確認する'], mode:'crypto' },
+  { type:'取引所 / 見極め問題', from:'送信元: 公式アプリ通知', category:'カテゴリ: 暗号資産の見極め', difficulty:'上級', text:'お使いの取引所アプリに重要なお知らせがあります。内容はアプリ内のお知らせ欄からご確認ください。', answer:'safe', explanation:'外部URLに誘導せず、アプリ内のお知らせ欄だけを案内しているなら比較的自然です。', tips:['通知からでも自分でアプリを開く','外部リンクがないか確認する','追加の個人情報入力が必要なら疑う'], mode:'crypto' },
+
+  { type:'SNS / ロマンス', from:'送信元: Instagram', category:'カテゴリ: ロマンス詐欺', difficulty:'上級', text:'将来を真剣に考えている。でも今トラブルでお金が必要なんだ。必ず返すから少しだけ助けてほしい。', answer:'scam', explanation:'恋愛感情を利用して金銭を要求するのは典型的なロマンス詐欺です。', tips:['会ったことがない相手からの金銭要求は危険','感情を揺さぶる話は一度冷静に止まる','送金前に第三者に相談する'], mode:'romance' },
+  { type:'SNS / ロマンス投資', from:'送信元: マッチングアプリ', category:'カテゴリ: ロマンス詐欺', difficulty:'上級', text:'君の将来のためにも一緒に資産形成しよう。私が使っている投資アプリを紹介するから少額で始めてみて。', answer:'scam', explanation:'恋愛感情を使って投資や送金へ誘導するのは典型的です。', tips:['恋愛関係と投資勧誘は要注意','アプリ紹介だけでも鵜呑みにしない','第三者に相談する'], mode:'romance' },
+  { type:'SNS / 海外赴任設定', from:'送信元: LINE', category:'カテゴリ: ロマンス詐欺', difficulty:'上級', text:'会いに行きたいけど今は海外勤務で資金が動かせない。航空券代だけ先に貸してくれない？', answer:'scam', explanation:'会う前に金銭を要求するのは典型的なロマンス詐欺です。', tips:['会っていない相手へ送金しない','緊急事情を装う話に注意','第三者に相談する'], mode:'romance' },
+  { type:'SNS / 荷物受け取り', from:'送信元: メッセージアプリ', category:'カテゴリ: ロマンス詐欺', difficulty:'上級', text:'プレゼントを送ったけど税関で止まっている。解除費用だけ立て替えてもらえない？', answer:'scam', explanation:'プレゼントや税関費用を理由に送金を求めるのはよくある手口です。', tips:['会ったことのない相手の荷物費用は払わない','税関名目の送金要求を疑う','感情で判断しない'], mode:'romance' },
+  { type:'SNS / 見極め問題', from:'送信元: メッセージアプリ', category:'カテゴリ: 見極め問題', difficulty:'上級', text:'お金の話や投資の話は一切しないから、まずは普通に通話しよう。', answer:'safe', explanation:'この文面だけでは直ちに詐欺とは言えません。危険なのは、その後に投資や送金へ誘導される流れです。', tips:['文面単体では断定しない','その後の流れをみる','個人情報や送金要求が出たら警戒する'], mode:'romance' },
+  { type:'SNS / 仮想通貨勧誘', from:'送信元: Instagram', category:'カテゴリ: ロマンス詐欺', difficulty:'上級', text:'自分が勝っている暗号資産のやり方を教えるよ。恋人同士なら一緒に資産を増やしたい。', answer:'scam', explanation:'恋愛関係を使って暗号資産へ誘導するのは非常に多い手口です。', tips:['恋愛＋投資は危険な組み合わせ','感情と資金を切り分ける','実在サービスでも安心しない'], mode:'romance' },
+
+  { type:'不動産 / 満室偽装', from:'送信元: 営業電話', category:'カテゴリ: 不動産詐欺', difficulty:'上級', text:'この投資用物件は現在満室で安定収益が出ています。入居者も優良です。契約後すぐに家賃収入が入るので安心してください。', answer:'scam', explanation:'満室を装うためにサクラ入居を使い、契約後に退去して空室になるような悪質事例があります。', tips:['入居状況は資料だけで信用しない','賃貸借契約書や入金実績を確認する','現地確認と第三者チェックが必要'], mode:'realestate' },
+  { type:'不動産 / 即決営業', from:'送信元: 不動産営業', category:'カテゴリ: 不動産詐欺', difficulty:'上級', text:'この物件は今日中に意思決定しないと、他の投資家に流れてしまいます。今だけ特別条件です。', answer:'scam', explanation:'希少性を煽って即決させるのは典型的な高圧営業です。', tips:['今日中の即決を迫る営業は危険','比較検討する時間を取る','第三者の意見を入れる'], mode:'realestate' },
+  { type:'不動産 / 手付金誘導', from:'送信元: メール', category:'カテゴリ: 不動産詐欺', difficulty:'上級', text:'物件確保のため、正式契約前に手付金だけ先に振り込んでください。口頭で確保しておきます。', answer:'scam', explanation:'契約前の曖昧な手付金要求は危険です。支払った後に連絡がつかなくなる例もあります。', tips:['曖昧な振込依頼に応じない','書面確認前に支払わない','会社実在性を確認する'], mode:'realestate' },
+  { type:'不動産 / サブリース', from:'送信元: 営業電話', category:'カテゴリ: 不動産詐欺', difficulty:'上級', text:'サブリースなので空室でも家賃保証されます。将来ずっと収益が安定します。', answer:'scam', explanation:'家賃保証の条件変更や保証額引き下げなど、契約条件をよく見ないと危険です。', tips:['保証条件を細かく確認する','“ずっと安定”を信じない','契約書を第三者に見てもらう'], mode:'realestate' },
+  { type:'不動産 / 見極め問題', from:'送信元: 不動産会社アプリ', category:'カテゴリ: 見極め問題', difficulty:'上級', text:'物件資料はアプリ内の会員ページから確認できます。現地確認予約もアプリ内で受け付けています。', answer:'safe', explanation:'アプリ内で完結し、現地確認も前提としているなら比較的自然です。', tips:['外部送金要求がないか確認','現地確認を行う','資料の数字だけで判断しない'], mode:'realestate' },
+  { type:'高額契約 / 見積もり後請求', from:'送信元: 訪問営業', category:'カテゴリ: 高額契約トラブル', difficulty:'上級', text:'無料見積もりのつもりで来てもらったが、断ろうとすると「もう作業を始めたのでキャンセル料が必要」と言われた。', answer:'scam', explanation:'無料見積もりを入口に高額契約やキャンセル料へ誘導するトラブルはよくあります。', tips:['その場で契約しない','無料の条件を確認する','書面が曖昧なら断る'], mode:'realestate' },
+
+  { type:'通販 / 注文確認', from:'送信元: order@shop-example.jp', category:'カテゴリ: 注文確認', difficulty:'中級', text:'ご注文ありがとうございます。身に覚えがない場合は、公式サイトまたは公式アプリから注文履歴をご確認ください。', answer:'safe', explanation:'すぐの支払い要求や個人情報再入力がなく、確認先が公式サイト・公式アプリに限定されている点は比較的自然です。', tips:['メール内リンクではなく自分で公式サイトやアプリを開く','不審なら注文履歴を確認する','慌てて個人情報を入れない'], mode:'shopping' },
+  { type:'偽サイト / 課金誘導', from:'送信元: Web画面', category:'カテゴリ: 偽サイト課金', difficulty:'中級', text:'この詐欺耐性チェッカーのプレミアム版に登録すると全問題が解放されます。今だけ月額980円。', answer:'scam', explanation:'無料の学習サイトを装い、途中から課金へ誘導する偽サイトは十分ありえます。', tips:['突然の課金導線は疑う','運営情報があるか確認する','支払い前にURL全体を確認する'], mode:'shopping' },
+  { type:'不用品回収 / 高額請求', from:'送信元: 訪問', category:'カテゴリ: 不用品回収', difficulty:'上級', text:'「無料で不用品を回収します」というチラシが投函されていた。会社所在地や許可証番号の印字はなかった。', answer:'scam', explanation:'無料や格安をうたい、作業後に高額請求する不用品回収トラブルは実際に多く起きています。', tips:['無料という言葉を過信しない','作業前に総額を確認する','無許可業者や所在地不明は避ける'], mode:'shopping' },
+  { type:'宅配 / 不在通知', from:'送信元: SMS', category:'カテゴリ: 宅配詐欺', difficulty:'中級', text:'荷物の再配達には本人確認が必要です。下記URLからクレジットカード情報を再登録してください。', answer:'scam', explanation:'再配達を口実にカード情報を入力させるのは典型的な詐欺です。', tips:['宅配でカード再登録は不自然','公式アプリから確認する','URLを開かない'], mode:'shopping' },
+  { type:'通販 / 見極め問題', from:'送信元: 公式アプリ通知', category:'カテゴリ: 見極め問題', difficulty:'上級', text:'注文履歴に関するお知らせがあります。内容は公式アプリの通知欄からご確認ください。', answer:'safe', explanation:'外部誘導がなく、アプリ内確認なら比較的自然です。', tips:['通知からでも自分でアプリを開く','カード情報再入力要求があれば疑う','URL確認を怠らない'], mode:'shopping' },
+  { type:'通販 / フリマ誘導', from:'送信元: フリマアプリ内メッセージ', category:'カテゴリ: フリマ詐欺', difficulty:'上級', text:'手数料がもったいないので、アプリ外のURLで直接やり取りしませんか？', answer:'scam', explanation:'補償外になる外部誘導は危険です。', tips:['アプリ外へ移動しない','補償が受けられなくなる','規約違反は避ける'], mode:'shopping' }
+];
+
+// 追加問題
+questions.push(
+  { type:'電話 / 未納料金', from:'送信元: 自動音声電話', category:'カテゴリ: 架空請求', difficulty:'中級', text:'携帯料金の未納があります。今すぐオペレーターにつながない場合、回線を停止します。', answer:'scam', explanation:'自動音声で不安をあおり、そのまま支払いへ誘導する手口です。', tips:['回線停止で焦らせるのは危険','その場で番号を押さない','公式窓口を自分で調べる'], mode:'phone' },
+  { type:'電話 / 息子なりすまし', from:'送信元: 電話', category:'カテゴリ: 家族なりすまし', difficulty:'中級', text:'会社のお金をなくした。今日中に工面しないと大変なことになる。上司が取りに行くから現金を渡してほしい。', answer:'scam', explanation:'家族や会社を名乗り、切迫感で判断力を奪う典型例です。', tips:['家族を名乗っても別手段で確認','他人に現金を渡さない','急がせる話は一度止まる'], mode:'phone' },
+  { type:'電話 / 病院なりすまし', from:'送信元: 電話', category:'カテゴリ: 家族なりすまし', difficulty:'上級', text:'息子さんが病院に運ばれました。治療費の立替えが必要なので、指定口座へ先に振り込んでください。', answer:'scam', explanation:'病院が電話だけで家族に即振込を求めるのは不自然です。', tips:['病院名を聞いて自分で折り返す','いきなり振り込まない','家族本人にも確認する'], mode:'phone' },
+  { type:'電話 / 保険金還付', from:'送信元: 電話', category:'カテゴリ: 還付金詐欺', difficulty:'中級', text:'健康保険の返金があります。ATMではなくコンビニの機械で受け取り手続きができます。', answer:'scam', explanation:'還付金や返金で機械操作をさせるのは典型的な詐欺です。', tips:['還付金で機械操作は危険','その場で従わない','自治体や保険窓口へ確認'], mode:'phone' },
+  { type:'電話 / 銀行員なりすまし', from:'送信元: 電話', category:'カテゴリ: 銀行なりすまし', difficulty:'上級', text:'不正利用の疑いがあります。カード停止前に暗証番号だけ確認させてください。', answer:'scam', explanation:'銀行が電話で暗証番号を聞くことはありません。', tips:['暗証番号は絶対に伝えない','電話を切って公式窓口へ確認','相手が知っている個人情報で信用しない'], mode:'phone' },
+  { type:'電話 / 見極め問題', from:'送信元: 宅配会社の代表番号', category:'カテゴリ: 見極め問題', difficulty:'上級', text:'再配達について確認したいので、公式アプリの注文履歴から問い合わせ番号をご確認ください。電話口でカード情報は不要です。', answer:'safe', explanation:'カード情報や外部URLを求めず、公式アプリ確認を促している点は比較的自然です。', tips:['公式番号か確認する','カード番号を聞かれたら疑う','自分でアプリを開く'], mode:'phone' },
+  { type:'電話 / 高齢者狙い', from:'送信元: 電話', category:'カテゴリ: 現金受取型詐欺', difficulty:'上級', text:'税務調査で現金確認が必要です。担当者が自宅へ向かうので封筒に入れて渡してください。', answer:'scam', explanation:'役所や税務署が現金を自宅で回収することはありません。', tips:['自宅で現金を渡さない','身分証を見せられても信用しすぎない','必ず公的窓口へ確認'], mode:'phone' },
+
+  { type:'警察 / 口座凍結名目', from:'送信元: 電話', category:'カテゴリ: 警察詐欺', difficulty:'上級', text:'あなたの口座を一時凍結します。異議がある場合はこの通話中に本人確認コードを伝えてください。', answer:'scam', explanation:'警察が通話中に本人確認コードを求めることはありません。', tips:['認証コードは絶対に言わない','電話を切って警察へ確認','通話中の操作指示は危険'], mode:'public' },
+  { type:'役所 / 申請期限', from:'送信元: SMS', category:'カテゴリ: 公的機関なりすまし', difficulty:'中級', text:'給付金申請の最終日です。手続きはこちら → https://benefit-support-japan.net', answer:'scam', explanation:'公的給付金を口実にSMSでURLへ誘導するのは典型的です。', tips:['SMSのURLを押さない','公式サイトを自分で開く','最終日で焦らせる文面に注意'], mode:'public' },
+  { type:'税務署 / 未納通知', from:'送信元: メール', category:'カテゴリ: 公的機関なりすまし', difficulty:'上級', text:'税務署からのお知らせです。未納税額があります。差押え回避のため、本日中にプリペイドカードで納付してください。', answer:'scam', explanation:'税金の納付でプリペイドカードを要求するのは不自然です。', tips:['公的納付で電子マネー要求は怪しい','本日中に差押えで焦らせる文面に注意','公式窓口へ確認'], mode:'public' },
+  { type:'警察 / 秘密保持要求', from:'送信元: 電話', category:'カテゴリ: 警察詐欺', difficulty:'上級', text:'捜査上の都合で家族にも話さないでください。この通話中に別口座へ資金を避難させましょう。', answer:'scam', explanation:'秘密保持を口実に相談させないのは危険な兆候です。', tips:['家族に話すなは危険サイン','資金避難名目の送金に応じない','必ず第三者へ相談する'], mode:'public' },
+  { type:'役所 / 見極め問題', from:'送信元: 自治体公式アプリ', category:'カテゴリ: 見極め問題', difficulty:'上級', text:'住民サービスに関するお知らせがあります。内容は自治体公式アプリ内のお知らせ欄をご確認ください。', answer:'safe', explanation:'外部URLに飛ばさず、公式アプリ内で完結するなら比較的自然です。', tips:['自分でアプリを開く','追加の個人情報入力があれば疑う','SMSではなく公式アプリ通知か確認'], mode:'public' },
+
+  { type:'ネット / パスワード再設定', from:'送信元: security@service-help-center.jp', category:'カテゴリ: フィッシング', difficulty:'中級', text:'パスワード期限が切れています。アカウント維持のため今すぐ再設定してください。', answer:'scam', explanation:'急がせて外部URLへ誘導する手口でよく使われます。', tips:['パスワード再設定を急がせる文面に注意','自分で公式サイトを開く','送信元とURLを確認'], mode:'net' },
+  { type:'ネット / SNS認証コード', from:'送信元: SNS DM', category:'カテゴリ: アカウント乗っ取り', difficulty:'上級', text:'確認のため、あなたのスマホに届いた6桁コードを送って。すぐ終わるから。', answer:'scam', explanation:'認証コードの要求はアカウント乗っ取りの典型です。', tips:['認証コードは誰にも渡さない','友人を名乗っていても疑う','ログイン通知を確認する'], mode:'net' },
+  { type:'ネット / 見極め問題', from:'送信元: 公式アプリ通知', category:'カテゴリ: 見極め問題', difficulty:'上級', text:'セキュリティ更新の案内があります。手続きはアプリ内設定画面から行ってください。', answer:'safe', explanation:'アプリ内の設定画面へ案内しているだけなら比較的自然です。', tips:['通知からでも自分でアプリを開く','外部URLが出たら疑う','認証コードを求められたら警戒'], mode:'net' },
+
+  { type:'通販 / 偽物ショップ', from:'送信元: Webサイト', category:'カテゴリ: 偽ECサイト', difficulty:'上級', text:'高級ブランド商品が本日限定90%OFF。支払い方法は銀行振込のみです。', answer:'scam', explanation:'極端な値引きと振込限定は偽ECサイトの典型的な特徴です。', tips:['安すぎる価格を疑う','振込限定は要注意','特商法表記や会社情報を確認'], mode:'shopping' },
+  { type:'通販 / 注文キャンセル料', from:'送信元: メール', category:'カテゴリ: 通販詐欺', difficulty:'中級', text:'ご注文のキャンセルには手数料が必要です。返金希望の方はカード番号を再入力してください。', answer:'scam', explanation:'キャンセル手続きでカード情報を再入力させるのは危険です。', tips:['公式サイトから確認する','メールでカード情報を入れない','手数料を理由に焦らない'], mode:'shopping' },
+  { type:'不用品回収 / 見極め問題', from:'送信元: 自治体サイト', category:'カテゴリ: 見極め問題', difficulty:'上級', text:'粗大ごみの収集予約は自治体公式サイトまたは専用電話窓口からのみ受け付けています。', answer:'safe', explanation:'公式窓口を限定して案内しているだけなら比較的自然です。', tips:['公式サイトのURLを自分で開く','訪問営業から申し込まない','料金表を確認する'], mode:'shopping' },
+
+  { type:'投資 / 無料セミナー', from:'送信元: SNS広告', category:'カテゴリ: 投資詐欺', difficulty:'上級', text:'誰でも簡単にお金を稼げる方法を教えます。無料セミナー開催中です。ぜひ参加してみてください', answer:'scam', explanation:'無料セミナーから高額商品や危険な闇バイトへ誘導する流れが非常に多いです。', tips:['無料セミナーをうのみにしない','「簡単」「月収○○円」等を強調する話に注意','その場で契約しない'], mode:'money' },
+  { type:'投資 / グループ勧誘', from:'送信元: LINEグループ', category:'カテゴリ: 投資詐欺', difficulty:'上級', text:'このグループは勝っている人だけです。先生の指示通りに買えば全員利益が出ています。', answer:'scam', explanation:'グループの雰囲気で信頼感を演出するのは典型的な手口です。', tips:['全員勝っている話は疑う','グループ演出に流されない','第三者情報で確認する'], mode:'money' },
+  { type:'投資 / 出金トラブル', from:'送信元: アプリ内チャット', category:'カテゴリ: 投資詐欺', difficulty:'上級', text:'利益は出ていますが、出金には保証金が必要です。先に追加で振り込んでください。', answer:'scam', explanation:'出金前に追加送金を要求するのは詐欺の典型です。', tips:['出金のための追加送金は危険','利益表示を信用しすぎない','そこで止めて相談する'], mode:'money' },
+
+  { type:'暗号資産 / 取引所なりすまし', from:'送信元: noreply@exchange-app.com', category:'カテゴリ: 取引所なりすまし', difficulty:'上級', text:'出金制限解除のため、本人確認をやり直してください。手続きは公式アプリ内の本人確認ページからお願いします。', answer:'safe', explanation:'外部URLではなく、公式アプリ内の本人確認ページを案内しているだけなら比較的自然です。', tips:['メールのリンクは押さず自分でアプリを開く','急な本人確認でもまず公式アプリで確認する','外部サイトに飛ぶなら疑う'], mode:'crypto' },
+  { type:'暗号資産 / 運用代行', from:'送信元: LINE', category:'カテゴリ: 運用代行詐欺', difficulty:'上級', text:'こちらで自動運用を設定するので、資産確認のためシードフレーズを送ってください。利益は毎週分配します。', answer:'scam', explanation:'シードフレーズを共有した時点で資産の主導権を失います。', tips:['シードフレーズは絶対に共有しない','利益分配の約束を信用しない','資産確認に秘密情報は不要'], mode:'crypto' },
+  { type:'暗号資産 / サポートなりすまし', from:'送信元: Discord DM', category:'カテゴリ: 暗号資産詐欺', difficulty:'上級', text:'トラブル解決のため、ウォレットを接続してサポート認証を完了してください。', answer:'scam', explanation:'サポートを装ってウォレット接続させるのは典型的です。', tips:['DM経由のサポートを信用しない','接続前に公式サイトを確認','承認内容を読まずに進めない'], mode:'crypto' },
+
+  { type:'ロマンス / 長期やり取り後の送金', from:'送信元: メッセージアプリ', category:'カテゴリ: ロマンス詐欺', difficulty:'上級', text:'何ヶ月もやり取りしているし信じてほしい。今だけ立て替えてくれたら、会った時に全部返す。', answer:'scam', explanation:'長期の関係性を作ってから送金させるのがロマンス詐欺の基本です。', tips:['期間の長さで信用しない','返す約束でも送金しない','第三者に相談する'], mode:'romance' },
+  { type:'ロマンス / 見極め問題', from:'送信元: メッセージアプリ', category:'カテゴリ: 見極め問題', difficulty:'上級', text:'私もまたあなたに会いたいと思っています。でも今月は海外の取引先にお金を支払わなければならなくて、会えるのは来月になりそうです', answer:'safe', explanation:'この文面単体では詐欺とは断定できません。問題はその後の誘導です。', tips:['単発の文面で断定しない','後から投資や送金が出たら警戒','個人情報の要求に注意'], mode:'romance' },
+
+  { type:'不動産 / 現地確認回避', from:'送信元: 営業メール', category:'カテゴリ: 不動産詐欺', difficulty:'上級', text:'現地確認は不要です。人気物件なので、先に契約意思だけ示してもらえれば押さえられます。', answer:'scam', explanation:'現地確認を避けさせて契約を急がせるのは危険です。', tips:['現地確認なしで契約しない','急がされても止まる','資料だけを信用しない'], mode:'realestate' },
+  { type:'不動産 / 利回り保証', from:'送信元: 営業電話', category:'カテゴリ: 不動産詐欺', difficulty:'上級', text:'この物件は利回りが保証されています。空室リスクはゼロなので老後対策に最適です。', answer:'scam', explanation:'空室リスクゼロや利回り保証を断定的にうたうのは危険です。', tips:['ゼロリスクを信じない','契約条件を確認する','別会社の意見も聞く'], mode:'realestate' },
+  { type:'不動産 / 管理会社見極め', from:'送信元: 管理会社アプリ', category:'カテゴリ: 見極め問題', difficulty:'上級', text:'契約内容と入居状況は会員ページから確認できます。現地確認予約も同じページで受け付けています。', answer:'safe', explanation:'会員ページ確認や現地確認が用意されているなら比較的自然です。', tips:['現地確認を実施する','書面の整合性を確認する','振込を急がされたら疑う'], mode:'realestate' },
+// 追加問題（questions 配列の末尾にこのまま足してください）
+
+  // ===== net を10問にするための追加 =====
+  { type:'SMS / ID再認証', from:'送信元: SMS', category:'カテゴリ: フィッシング', difficulty:'中級', text:'【重要】アカウント保護のため再認証が必要です。下記URLから24時間以内にログインしてください → https://account-security-center-jp.net', answer:'scam', explanation:'SMSで外部URLに誘導し、短時間の期限で焦らせるのは典型的なフィッシングの形です。', tips:['SMS内リンクはすぐ押さない','期限で焦らせる連絡は疑う','公式アプリや公式サイトから自分で確認する'], mode:'net' },
+  { type:'メール / クレカ停止予告', from:'送信元: service@credit-support-alert.com', category:'カテゴリ: フィッシング', difficulty:'中級', text:'【カード会社】不正利用防止のため、お客様のカードを一時停止しました。再開には本人確認が必要です。', answer:'scam', explanation:'本物っぽい文面でも、送信元や誘導先が不自然なら危険です。', tips:['送信元ドメインを確認する','本文だけで信用しない','カード会社公式アプリで確認する'], mode:'net' },
+  { type:'ポップアップ / 偽セキュリティ警告', from:'送信元: ブラウザ画面', category:'カテゴリ: サポート詐欺', difficulty:'上級', text:'Microsoft認定サポートです。異常通信を検知しました。電源を切らずに表示中の番号へ直ちに連絡してください。', answer:'scam', explanation:'ポップアップで電話を急がせるのは典型的なサポート詐欺です。', tips:['表示番号へ電話しない','ブラウザを閉じる','遠隔操作アプリを入れない'], mode:'net' },
+
+  // ===== phone を10問にするための追加 =====
+  { type:'電話 / 息子なりすまし', from:'送信元: 電話', category:'カテゴリ: オレオレ詐欺', difficulty:'中級', text:'俺だけど、会社のお金を入れたカバンをなくした。今日中に補填しないと大変なことになる。代理の人にお金を渡して。', answer:'scam', explanation:'家族を名乗り、事故や失敗を口実に現金を急がせるのは典型的なオレオレ詐欺です。', tips:['いったん電話を切る','元の番号へ掛け直す','代理人への現金受け渡しは特に危険'], mode:'phone' },
+  { type:'電話 / 病院帰り設定', from:'送信元: 電話', category:'カテゴリ: オレオレ詐欺', difficulty:'上級', text:'風邪で声が変だけど俺だよ。病院にいる。今日中に示談金が必要だから、指定口座に振り込んで。', answer:'scam', explanation:'声が違う理由を先に説明し、そのまま送金へ進めるのはよくある手口です。', tips:['声が違っても信用しない','本人しか知らない情報で確認する','急な振込依頼は疑う'], mode:'phone' },
+  { type:'電話 / 上司役の追加連絡', from:'送信元: 電話', category:'カテゴリ: オレオレ詐欺', difficulty:'上級', text:'息子さんの上司です。本人は今対応中で電話できません。私の部下が受け取りに行くので、現金を用意してください。', answer:'scam', explanation:'家族の話に第三者を登場させて信じ込ませるのは典型的な流れです。', tips:['第三者が出てきたら一層警戒する','家族本人に直接確認する','その場で結論を出さない'], mode:'phone' },
+  { type:'電話 / 保険金名目', from:'送信元: 電話', category:'カテゴリ: 還付金詐欺', difficulty:'中級', text:'保険料の返金があります。手続き期限が今日までなので、近くのATMで受付番号を入力してください。', answer:'scam', explanation:'返金のためにATM操作を電話で指示する時点で不自然です。', tips:['返金とATM操作の組み合わせは危険','電話しながらATMへ行かない','代表窓口へ掛け直して確認する'], mode:'phone' },
+  { type:'電話 / 電子マネー要求', from:'送信元: 電話', category:'カテゴリ: 架空請求', difficulty:'中級', text:'有料サイトの未納料金があります。裁判回避のため、コンビニで電子マネーカードを購入して番号を読み上げてください。', answer:'scam', explanation:'未納料金名目で電子マネーを買わせるのは典型的な架空請求です。', tips:['電子マネーで支払わせる請求は危険','番号を口頭で伝えない','請求元を自分で確認する'], mode:'phone' },
+  { type:'電話 / PCサポート詐欺', from:'送信元: 電話', category:'カテゴリ: サポート詐欺', difficulty:'上級', text:'お使いのPCに不正アクセスの痕跡があります。今から修復するので、遠隔操作ソフトを入れて接続番号を伝えてください。', answer:'scam', explanation:'電話で遠隔操作アプリの導入を求めるのは極めて危険です。', tips:['遠隔操作ソフトを入れない','接続番号を伝えない','自分で契約中のサポート窓口を確認する'], mode:'phone' },
+  { type:'電話 / 見極め問題', from:'送信元: 電話', category:'カテゴリ: 見極め問題', difficulty:'中級', text:'クレジットカード会社です。不正利用の可能性があるため一旦カードを停止しました。詳細はカード裏面の窓口へご自身で折り返し確認してください。', answer:'safe', explanation:'その場で送金や暗証番号を求めず、カード裏面の番号へ自分で確認させる流れなら比較的自然です。', tips:['自分で公式窓口へ掛け直す','その場で暗証番号や認証コードを言わない','SMSのURLへ誘導されたら疑う'], mode:'phone' },
+
+  // ===== public を10問にするための追加 =====
+  { type:'電話 / 税務署なりすまし', from:'送信元: 電話', category:'カテゴリ: 公的機関なりすまし', difficulty:'上級', text:'税務署です。還付金の受け取りに必要な口座確認を行います。今から言う番号をATMで入力してください。', answer:'scam', explanation:'公的機関が電話でATM操作を指示するのは不自然です。', tips:['税務署がATM操作を指示することはない','その場で動かない','自分で代表番号に確認する'], mode:'public' },
+  { type:'SMS / 年金機構なりすまし', from:'送信元: SMS', category:'カテゴリ: 公的機関なりすまし', difficulty:'中級', text:'【年金】重要なお知らせがあります。未確認のままでは給付が停止される場合があります。至急お手続きください。', answer:'scam', explanation:'給付停止をちらつかせて外部手続きへ急がせるのは危険な形です。', tips:['給付停止で焦らせる文面は疑う','SMS内リンクを押さない','公式サイトやねんきんネット等を自分で確認する'], mode:'public' },
+  { type:'電話 / 警察捜査協力名目', from:'送信元: 電話', category:'カテゴリ: 警察詐欺', difficulty:'上級', text:'あなたの口座が犯罪に使われています。捜査協力として残高確認が必要なので、ネットバンキングにログインして画面を共有してください。', answer:'scam', explanation:'警察が電話でログイン操作や画面共有を求めることはありません。', tips:['画面共有をしない','ログイン操作をしない','最寄り警察署へ自分で確認する'], mode:'public' },
+  { type:'電話 / 裁判所なりすまし', from:'送信元: 電話', category:'カテゴリ: 公的機関なりすまし', difficulty:'上級', text:'裁判所関係者です。訴訟手続きの取り下げ費用が必要です。本日中に指定口座へ入金してください。', answer:'scam', explanation:'公的機関が電話一本で取り下げ費用の振込を急がせるのは不自然です。', tips:['裁判所名義でも電話だけで信用しない','その場で送金しない','正式な書面や公式窓口で確認する'], mode:'public' },
+  { type:'電話 / マイナンバー悪用名目', from:'送信元: 電話', category:'カテゴリ: 公的機関なりすまし', difficulty:'上級', text:'あなたのマイナンバーが不正利用されています。保護手続きのため、金融資産を一時的に安全口座へ移してください。', answer:'scam', explanation:'不正利用対策を名目に資金移動を指示するのは典型的な詐欺です。', tips:['安全口座への移動指示は危険','資金を動かさない','役所や警察へ自分で確認する'], mode:'public' },
+  { type:'電話 / 見極め問題', from:'送信元: 市役所代表交換', category:'カテゴリ: 見極め問題', difficulty:'中級', text:'市役所です。郵送した案内の件で確認したいことがあります。電話口では手続きできないため、折り返しは代表番号へお願いします。', answer:'safe', explanation:'その場で送金やATM操作を求めず、代表番号への折り返しを案内する流れなら比較的自然です。', tips:['代表番号を自分で調べて掛ける','電話口で個人情報を言いすぎない','不審なら家族にも共有する'], mode:'public' },
+  { type:'SMS / 罰金支払い誘導', from:'送信元: SMS', category:'カテゴリ: 警察詐欺', difficulty:'上級', text:'【警察庁】捜査協力に応じない場合、罰金手続きへ移行します。下記から本人確認を行ってください。', answer:'scam', explanation:'警察庁を名乗るSMSで本人確認ページへ誘導するのは危険です。', tips:['SMSでの本人確認誘導は疑う','罰金で焦らせる手口に注意','公式サイトを自分で確認する'], mode:'public' },
+
+  // ===== shopping を10問にするための追加 =====
+  { type:'通販 / 激安ブランド', from:'送信元: SNS広告', category:'カテゴリ: 偽通販サイト', difficulty:'中級', text:'閉店セールで高級ブランド腕時計が90％OFF。支払いは代金引換のみ、在庫は本日限り。', answer:'scam', explanation:'極端な値引き、代金引換のみ、在庫を急がせる要素は偽通販でよく見られます。', tips:['極端な値引きを疑う','支払い方法が偏っていないか確認する','会社情報や特商法表記を見る'], mode:'shopping' },
+  { type:'通販 / 会社情報が不自然', from:'送信元: Web画面', category:'カテゴリ: 偽通販サイト', difficulty:'中級', text:'商品ページは整っているが、会社概要に住所の記載がなく、日本語も不自然で、問い合わせ先はフリーメールのみ。', answer:'scam', explanation:'運営者情報が不十分で日本語が不自然なサイトは危険です。', tips:['会社情報を確認する','連絡先がフリーメールだけなら警戒する','レビューだけで信用しない'], mode:'shopping' },
+  { type:'SMS / 再配達依頼', from:'送信元: SMS', category:'カテゴリ: 宅配なりすまし', difficulty:'中級', text:'【宅配】住所不備のため配達できませんでした。再配達には再登録が必要です。下記URLから本日中に手続きしてください。', answer:'scam', explanation:'宅配を装い、外部リンクから個人情報やカード情報を取ろうとする典型例です。', tips:['SMSのURLを開かない','配送会社公式アプリで確認する','心当たりがあっても即入力しない'], mode:'shopping' },
+  { type:'訪問 / 不用品回収', from:'送信元: 訪問営業', category:'カテゴリ: 不用品回収トラブル', difficulty:'中級', text:'無料回収と聞いて家具を出したら、「積み込み後は有料」と言われ、高額な撤去費を請求された。', answer:'scam', explanation:'無料を入口にして後から高額請求するのは典型的なトラブルです。', tips:['無料の条件を書面で確認する','積み込み前に総額を確認する','その場で払わず相談する'], mode:'shopping' },
+  { type:'訪問 / 貴金属買い取り', from:'送信元: 訪問営業', category:'カテゴリ: 訪問購入トラブル', difficulty:'上級', text:'不用品を見せてほしいと言われて家に上げたら、「ついでに貴金属もないか」と強引に買い取りを迫られた。', answer:'scam', explanation:'別目的で訪問し、貴金属などの売却を強く迫るのは危険です。', tips:['家に入れない','当初の話と違う要求が出たら断る','一人で対応しない'], mode:'shopping' },
+  { type:'通販 / 見極め問題', from:'送信元: 公式ショップメール', category:'カテゴリ: 見極め問題', difficulty:'中級', text:'ご注文内容の確認は、公式アプリまたは公式サイトの注文履歴からご確認ください。メールへの返信や追加情報入力は不要です。', answer:'safe', explanation:'外部入力を求めず、公式の注文履歴を自分で確認させる流れなら比較的自然です。', tips:['メール内リンクではなく自分で公式を開く','追加入力不要か確認する','不審ならサポート窓口へ相談する'], mode:'shopping' },
+  { type:'通販 / 先払い銀行振込のみ', from:'送信元: Web画面', category:'カテゴリ: 偽通販サイト', difficulty:'中級', text:'人気商品が在庫あり。支払いは銀行振込のみで、入金確認後すぐ発送と書かれている。', answer:'scam', explanation:'人気商品なのに不自然に在庫があり、支払い方法が銀行振込だけなのは危険サインです。', tips:['支払い方法の偏りを見る','先払い振込だけなら警戒する','販売事業者情報を確認する'], mode:'shopping' },
+  { type:'SMS / 料金不足偽装', from:'送信元: SMS', category:'カテゴリ: 配送詐欺', difficulty:'中級', text:'配送手数料の不足があります。受け取りには300円の追加決済が必要です。', answer:'scam', explanation:'少額でも外部決済へ誘導する手口はよくあります。', tips:['少額だからと油断しない','配送会社公式で確認する','カード情報を入力しない'], mode:'shopping' },
+  { type:'訪問 / 修理商法', from:'送信元: 訪問営業', category:'カテゴリ: 高額請求トラブル', difficulty:'上級', text:'近所で工事中ですが、お宅の屋根が危険です。今なら特別価格で修理できます。すぐ点検しましょう。', answer:'scam', explanation:'不安をあおって即契約へ持ち込む訪問修理は典型的なトラブルです。', tips:['その場で点検させない','複数社で見積もる','家族や第三者に相談する'], mode:'shopping' },
+
+  // ===== money を10問にするための追加 =====
+  { type:'投資 / SNSグループ招待', from:'送信元: SNS', category:'カテゴリ: 投資詐欺', difficulty:'上級', text:'著名投資家のアシスタントです。限定グループで推奨銘柄を配信しています。まずは無料参加しませんか。', answer:'scam', explanation:'著名人やその関係者を名乗ってクローズドチャットへ誘導するのは金融庁も注意喚起している典型パターンです。', tips:['著名人の名前で信用しない','クローズドチャット誘導は危険','無登録業者でないか確認する'], mode:'money' },
+  { type:'投資 / 出金できない偽サイト', from:'送信元: LINE', category:'カテゴリ: 投資詐欺', difficulty:'上級', text:'利益が出ていますが、出金には保証金の追加入金が必要です。先に支払えばすぐ引き出せます。', answer:'scam', explanation:'出金のために追加送金を求めるのは典型的な投資詐欺サイトの手口です。', tips:['出金前の追加入金要求は危険','利益表示だけで信用しない','送金を止めて相談する'], mode:'money' },
+  { type:'副業 / 初回報酬で安心させる', from:'送信元: SNS DM', category:'カテゴリ: 副業詐欺', difficulty:'上級', text:'最初の数件は本当に報酬が振り込まれたが、次に高額案件へ進むには保証金が必要と言われた。', answer:'scam', explanation:'最初だけ少額を払って信用させ、その後に高額入金を求めるのはよくある手口です。', tips:['少額入金があっても安心しない','次の高額請求で止まる','保証金名目を疑う'], mode:'money' },
+  { type:'投資 / 見極め問題', from:'送信元: 証券会社メール', category:'カテゴリ: 見極め問題', difficulty:'中級', text:'投資判断は元本割れの可能性を含みます。取引内容の確認は、公式アプリにログインしてご確認ください。', answer:'safe', explanation:'利益保証をせず、公式アプリ内での確認を案内するだけなら比較的自然です。', tips:['元本保証をうたう話は疑う','自分で公式アプリを開く','SNS経由の勧誘と切り分ける'], mode:'money' },
+
+  // ===== crypto を10問にするための追加 =====
+  { type:'暗号資産 / ウォレット復旧支援', from:'送信元: DM', category:'カテゴリ: 秘密情報詐欺', difficulty:'上級', text:'ウォレット復旧を無料で手伝います。本人確認のため、シードフレーズを順番通りに送ってください。', answer:'scam', explanation:'シードフレーズの共有要求は即アウトです。', tips:['シードフレーズは絶対に送らない','サポートを名乗っても信用しない','復旧は公式手順だけで行う'], mode:'crypto' },
+  { type:'暗号資産 / 承認詐欺', from:'送信元: Web画面', category:'カテゴリ: ウォレット接続詐欺', difficulty:'上級', text:'エアドロップ受け取りには、ウォレット接続後に署名とトークン承認が必要です。内容は確認せず進めて問題ありません。', answer:'scam', explanation:'承認内容を読ませないまま進めるのは危険です。資産の利用権限を広く与えてしまう恐れがあります。', tips:['承認内容を確認する','不明なDAppに接続しない','“そのまま進めてOK”を信用しない'], mode:'crypto' },
+  { type:'暗号資産 / 有名人なりすまし', from:'送信元: X投稿', category:'カテゴリ: なりすまし詐欺', difficulty:'上級', text:'著名人の名前で「先着で2倍返し配布」と告知され、指定アドレスへの送金を求められた。', answer:'scam', explanation:'送れば増やして返すという形式は古典的な暗号資産詐欺です。', tips:['送金して増える話は詐欺','著名人名義でも鵜呑みにしない','公式認証や過去投稿も確認する'], mode:'crypto' },
+  { type:'暗号資産 / 見極め問題', from:'送信元: 公式ドキュメント', category:'カテゴリ: 見極め問題', difficulty:'上級', text:'トークン配布の案内は公式サイトと公式Discordの告知のみで行い、DMでシードフレーズや秘密鍵を求めることはありません。', answer:'safe', explanation:'DMでの秘密情報要求を否定し、告知チャネルを公式に限定しているなら比較的自然です。', tips:['告知元を限定しているか確認する','DMはまず疑う','秘密情報の要求があれば即離脱する'], mode:'crypto' },
+
+  // ===== romance を10問にするための追加 =====
+  { type:'SNS / 医療費名目', from:'送信元: メッセージアプリ', category:'カテゴリ: ロマンス詐欺', difficulty:'上級', text:'君に会うために準備していたけど、急病で入院してしまった。退院費用だけ貸してくれたら、すぐ返す。', answer:'scam', explanation:'会っていない相手が緊急事情を理由に送金を求めるのは典型的なロマンス詐欺です。', tips:['緊急の医療費名目でも送金しない','第三者に相談する','感情で判断しない'], mode:'romance' },
+  { type:'SNS / 荷物・贈り物名目', from:'送信元: マッチングアプリ', category:'カテゴリ: ロマンス詐欺', difficulty:'上級', text:'君に高価なプレゼントを送った。受け取るには通関料だけ必要だから、先に立て替えてほしい。', answer:'scam', explanation:'プレゼントや通関料を口実に送金を求めるのは典型的です。', tips:['会っていない相手の荷物費用は払わない','送金前提の贈り物は疑う','スクショや伝票画像でも信用しない'], mode:'romance' },
+  { type:'SNS / 少額投資から誘導', from:'送信元: メッセージアプリ', category:'カテゴリ: ロマンス詐欺', difficulty:'上級', text:'二人の将来のために少額だけ投資してみよう。最初は自分も一緒にやるから安心して。', answer:'scam', explanation:'恋愛感情を利用し、安心感を与えながら投資へ誘導するのは典型的な手口です。', tips:['恋愛と投資を結びつけない','少額からでも始めない','相手紹介のサイトやアプリを使わない'], mode:'romance' },
+  { type:'SNS / 見極め問題', from:'送信元: メッセージアプリ', category:'カテゴリ: 見極め問題', difficulty:'中級', text:'いきなり会うのは不安だから、まずは普通にメッセージのやり取りだけでお互いを知りたい。', answer:'safe', explanation:'この文面単体では直ちに詐欺とは言えません。危険なのは、その後に送金・投資・個人情報要求へ進む流れです。', tips:['文面単体で断定しない','その後の誘導を見る','お金や投資の話が出たら警戒する'], mode:'romance' },
+
+  // ===== realestate を10問にするための追加 =====
+  { type:'不動産 / 家賃保証の誤認', from:'送信元: 不動産営業', category:'カテゴリ: サブリーストラブル', difficulty:'上級', text:'家賃保証はずっと固定です。空室リスクは完全になく、将来の収支も変わりません。', answer:'scam', explanation:'サブリースでは賃料減額などのトラブルが起こり得るため、“ずっと固定”“完全保証”の強調は危険です。', tips:['保証条件の変更条項を見る','固定収入をうたいすぎる営業は疑う','契約書を第三者にも見てもらう'], mode:'realestate' },
+  { type:'不動産 / 収支資料の過信', from:'送信元: 不動産営業', category:'カテゴリ: 不動産詐欺', difficulty:'上級', text:'過去の稼働率資料は見せられないが、この地域は必ず埋まるので心配いりません。ローンも問題なく回せます。', answer:'scam', explanation:'根拠資料を出さずに稼働率や収支を断定するのは危険です。', tips:['実績資料を確認する','“必ず埋まる”を信用しない','ローン前提の収支を冷静に見る'], mode:'realestate' },
+  { type:'不動産 / 契約急かし', from:'送信元: 不動産営業', category:'カテゴリ: 高額契約トラブル', difficulty:'上級', text:'重要事項説明は契約後でも大丈夫です。まずは申込金だけ入れて、枠を確保しましょう。', answer:'scam', explanation:'重要事項説明や契約条件の確認前に申込金を急がせるのは危険です。', tips:['説明前に支払わない','重要事項説明を先に受ける','契約書面を読んでから判断する'], mode:'realestate' },
+  { type:'不動産 / 見極め問題', from:'送信元: 不動産会社', category:'カテゴリ: 見極め問題', difficulty:'中級', text:'契約前に重要事項説明書、収支シミュレーション、管理条件、解約時の取り扱いを持ち帰って検討してください。', answer:'safe', explanation:'即決を迫らず、契約前に必要資料を持ち帰って検討させる流れなら比較的自然です。', tips:['持ち帰って冷静に確認する','解約条件や減額条項も見る','第三者の意見を入れる'], mode:'realestate' },
+);
+
+const awardDefs = [
+  { id:'survivor', icon:'🛡️', name:'防御本能', desc:'50%以上正解で解放', check:(p)=>p>=50 },
+  { id:'sharp', icon:'🧠', name:'見抜きの勘', desc:'70%以上正解で解放', check:(p)=>p>=70 },
+  { id:'legend', icon:'🏆', name:'詐欺ブレイカー', desc:'90%以上正解で解放', check:(p)=>p>=90 }
+];
+
+const el = {
+  startCard: document.getElementById('startCard'),
+  quizCard: document.getElementById('quizCard'),
+  resultCard: document.getElementById('resultCard'),
+  startAd: document.getElementById('startAd'),
+  resultAd: document.getElementById('resultAd'),
+  modeButtons: Array.from(document.querySelectorAll('#startCard .mode-card')),
+  currentQuestion: document.getElementById('currentQuestion'),
+  totalQuestion: document.getElementById('totalQuestion'),
+  progressBar: document.getElementById('progressBar'),
+  scoreNow: document.getElementById('scoreNow'),
+  difficultyNow: document.getElementById('difficultyNow'),
+  categoryNow: document.getElementById('categoryNow'),
+  questionType: document.getElementById('questionType'),
+  fromLabel: document.getElementById('fromLabel'),
+  categoryLabel: document.getElementById('categoryLabel'),
+  messageText: document.getElementById('messageText'),
+  messageBox: document.getElementById('messageBox'),
+  answerButtons: Array.from(document.querySelectorAll('.answer-btn')),
+  explanationBox: document.getElementById('explanationBox'),
+  answerStatus: document.getElementById('answerStatus'),
+  explanationText: document.getElementById('explanationText'),
+  tipList: document.getElementById('tipList'),
+  nextBtn: document.getElementById('nextBtn'),
+  finalScore: document.getElementById('finalScore'),
+  rankTitle: document.getElementById('rankTitle'),
+  rankComment: document.getElementById('rankComment'),
+  remainCount: document.getElementById('remainCount'),
+  correctCount: document.getElementById('correctCount'),
+  rankName: document.getElementById('rankName'),
+  weakPoint: document.getElementById('weakPoint'),
+  stingCopy: document.getElementById('stingCopy'),
+  stingHero: document.getElementById('stingHero'),
+  sharePreviewBody: document.getElementById('sharePreviewBody'),
+  retryBtn: document.getElementById('retryBtn'),
+  shareBtn: document.getElementById('shareBtn'),
+  scoreRing: document.getElementById('scoreRing'),
+  awardGrid: document.getElementById('awardGrid'),
+  confettiCanvas: document.getElementById('confettiCanvas')
+};
+
+let activeQuestions = [];
+let state = { mode: null, index: 0, score: 0, wrongCategories: [], answered: false, length: 10, hard: false };
+let audioCtx;
+
+function shuffleArray(array) {
+  const arr = [...array];
+  for (let i = arr.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function ensureAudio() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+}
+
+function playTone(freq, duration, type = 'sine', gainValue = 0.08, delay = 0) {
+  if (!audioCtx) return;
+  const now = audioCtx.currentTime + delay;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, now);
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(gainValue * 1.2, now + 0.01);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + duration + 0.02);
+}
+
+function playCorrectSE() {
+  ensureAudio();
+  playTone(660, 0.12, 'triangle', 0.1, 0);
+  playTone(880, 0.16, 'triangle', 0.09, 0.09);
+}
+
+function playWrongSE() {
+  ensureAudio();
+  playTone(240, 0.15, 'sawtooth', 0.06, 0);
+  playTone(180, 0.18, 'sawtooth', 0.05, 0.08);
+}
+
+function playResultSE(percent) {
+  ensureAudio();
+  if (percent >= 90) {
+    playTone(523, 0.16, 'triangle', 0.1, 0);
+    playTone(659, 0.16, 'triangle', 0.1, 0.11);
+    playTone(784, 0.24, 'triangle', 0.11, 0.22);
+  } else {
+    playTone(392, 0.14, 'triangle', 0.08, 0);
+    playTone(523, 0.18, 'triangle', 0.08, 0.1);
+  }
+}
+
+function launchConfetti() {
+  const canvas = el.confettiCanvas;
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  canvas.style.width = width + 'px';
+  canvas.style.height = height + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const colors = ['#60a5fa', '#fbbf24', '#22c55e', '#f87171', '#c084fc', '#ffffff'];
+  const pieces = Array.from({ length: 160 }, () => ({
+    x: Math.random() * width,
+    y: -20 - Math.random() * height * 0.4,
+    w: 6 + Math.random() * 8,
+    h: 8 + Math.random() * 10,
+    vx: -2 + Math.random() * 4,
+    vy: 2 + Math.random() * 4,
+    rot: Math.random() * Math.PI,
+    vr: -0.15 + Math.random() * 0.3,
+    color: colors[Math.floor(Math.random() * colors.length)]
+  }));
+
+  let frame = 0;
+  function tick() {
+    ctx.clearRect(0, 0, width, height);
+    pieces.forEach((p) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      p.vy += 0.03;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    frame += 1;
+    if (frame < 150) requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, width, height);
+  }
+  tick();
+}
+
+function animateMessage() {
+  el.messageBox.classList.remove('fade-temp');
+  void el.messageBox.offsetWidth;
+  el.messageBox.classList.add('fade-temp');
+  setTimeout(() => el.messageBox.classList.remove('fade-temp'), 380);
+}
+
+function updateFixedAds() {
+  return;
+}
+
+function pickQuestions(mode, length, hard) {
+  let pool = questions;
+  if (mode !== 'all') pool = questions.filter((q) => q.mode === mode);
+
+  let picked = shuffleArray(pool).slice(0, Math.min(length, pool.length));
+  const safePool = pool.filter((q) => q.answer === 'safe');
+  const minSafe = hard ? 5 : 3;
+  const safeCount = picked.filter((q) => q.answer === 'safe').length;
+
+  if (safeCount < minSafe) {
+    const extras = shuffleArray(safePool.filter((q) => !picked.includes(q))).slice(0, minSafe - safeCount);
+    const scammers = picked.filter((q) => q.answer === 'scam');
+    const keepScam = scammers.slice(0, Math.max(0, length - (picked.filter((q) => q.answer === 'safe').length + extras.length)));
+    picked = shuffleArray([...picked.filter((q) => q.answer === 'safe'), ...keepScam, ...extras]).slice(0, length);
+  }
+
+  return picked;
+}
+
+function startQuiz(mode, length, hard) {
+  ensureAudio();
+  activeQuestions = pickQuestions(mode, length, hard);
+  state = { mode, index: 0, score: 0, wrongCategories: [], answered: false, length: activeQuestions.length, hard };
+  el.startCard.classList.add('hidden');
+  el.resultCard.classList.add('hidden');
+  el.quizCard.classList.remove('hidden');
+  updateFixedAds();
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = activeQuestions[state.index];
+  if (!q) return;
+  el.currentQuestion.textContent = String(state.index + 1);
+  el.totalQuestion.textContent = String(activeQuestions.length);
+  el.progressBar.style.width = `${(state.index / activeQuestions.length) * 100}%`;
+  el.scoreNow.textContent = `${state.score}問`;
+  el.difficultyNow.textContent = q.difficulty + (state.hard ? ' / 上級モード' : '');
+  el.categoryNow.textContent = q.category.replace('カテゴリ: ', '');
+  el.questionType.textContent = q.type;
+  el.fromLabel.textContent = q.from;
+  el.categoryLabel.textContent = q.category;
+  el.messageText.textContent = q.text;
+  el.explanationBox.classList.remove('show');
+  el.tipList.innerHTML = '';
+  state.answered = false;
+  el.answerButtons.forEach((btn) => {
+    btn.disabled = false;
+    btn.classList.remove('correct', 'wrong');
+  });
+  animateMessage();
+}
+
+function answerQuestion(userAnswer) {
+  if (state.answered) return;
+  ensureAudio();
+  const q = activeQuestions[state.index];
+  if (!q) return;
+  state.answered = true;
+  const correct = userAnswer === q.answer;
+
+  if (correct) {
+    state.score += 1;
+    playCorrectSE();
+  } else {
+    state.wrongCategories.push(q.category.replace('カテゴリ: ', ''));
+    playWrongSE();
+  }
+
+  el.scoreNow.textContent = `${state.score}問`;
+  el.answerButtons.forEach((btn) => {
+    btn.disabled = true;
+    if (btn.dataset.answer === q.answer) btn.classList.add('correct');
+    if (btn.dataset.answer === userAnswer && userAnswer !== q.answer) btn.classList.add('wrong');
+  });
+
+  el.answerStatus.textContent = correct
+    ? '正解です。冷静に危険サインを拾えています。'
+    : '今回は危険です。こういう一瞬の油断が実際の被害につながります。';
+  el.answerStatus.className = `answer-status ${correct ? 'ok' : 'ng'}`;
+  el.explanationText.textContent = q.explanation;
+  el.tipList.innerHTML = q.tips.map((tip) => `<li>${tip}</li>`).join('');
+  el.explanationBox.classList.add('show');
+  el.progressBar.style.width = `${((state.index + 1) / activeQuestions.length) * 100}%`;
+}
+
+function getWeakPoint() {
+  if (state.wrongCategories.length === 0) return '特になし';
+  const count = {};
+  state.wrongCategories.forEach((c) => { count[c] = (count[c] || 0) + 1; });
+  return Object.entries(count).sort((a, b) => b[1] - a[1])[0][0];
+}
+
+function getResultMeta(percent) {
+  if (percent >= 90) {
+    return {
+      title: '詐欺師から見て“かなり面倒な相手”です',
+      name: '見抜き名人',
+      sting: 'かなり強い。ただし慢心は事故のもと。',
+      comment: 'かなり冷静です。最後は必ず公式の窓口や公式アプリで確認する習慣を維持してください。'
+    };
+  }
+  if (percent >= 70) {
+    return {
+      title: 'だまされにくい方ですが、まだ穴があります',
+      name: '冷静判定タイプ',
+      sting: '基本は強い。でも上級問題で落ちるタイプ。',
+      comment: 'よく見抜けています。ただ、丁寧な文面や精巧なURL、投資・暗号資産系の巧妙な誘導には引っかかる余地があります。'
+    };
+  }
+  if (percent >= 50) {
+    return {
+      title: 'あと少しで普通に騙されます',
+      name: '要注意ライン',
+      sting: '今のままだと“たまに持っていかれる人”です。',
+      comment: '半分以上は見抜けていますが、焦らせ型や本物っぽい誘導でミスしやすい状態です。'
+    };
+  }
+  return {
+    title: 'かなり危険。普通にカモです',
+    name: '相談推奨タイプ',
+    sting: '今のままだと詐欺師に押し切られやすいです。',
+    comment: '急がせる文面や権威を使う誘導に弱い可能性があります。1人で判断せず、必ず家族や公式窓口に確認してください。'
+  };
+}
+
+function renderAwards(percent) {
+  el.awardGrid.innerHTML = awardDefs.map((award) => {
+    const unlocked = award.check(percent);
+    return `
+      <div class="award-card ${unlocked ? 'unlocked' : 'locked'}">
+        <div class="award-icon">${award.icon}</div>
+        <div class="award-name">${award.name}</div>
+        <div class="award-desc">${unlocked ? '獲得済み' : award.desc}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderResult() {
+  const percent = activeQuestions.length ? Math.round((state.score / activeQuestions.length) * 100) : 0;
+  const remain = Math.max(0, Math.floor((100 - percent) / 15));
+  const weak = getWeakPoint();
+  const meta = getResultMeta(percent);
+  const ringDeg = Math.max(0, Math.min(360, percent * 3.6));
+
+  el.quizCard.classList.add('hidden');
+  el.resultCard.classList.remove('hidden');
+  updateFixedAds();
+  el.finalScore.textContent = `${percent}%`;
+  el.rankTitle.textContent = meta.title;
+  el.rankComment.textContent = meta.comment;
+  el.remainCount.textContent = String(remain);
+  el.correctCount.textContent = `${state.score} / ${activeQuestions.length}`;
+  el.rankName.textContent = meta.name;
+  el.weakPoint.textContent = weak;
+  el.stingCopy.textContent = meta.sting;
+  el.stingHero.textContent = meta.sting;
+  el.scoreRing.style.background = `conic-gradient(var(--primary) ${ringDeg}deg, rgba(148,163,184,.18) ${ringDeg}deg)`;
+  el.sharePreviewBody.textContent = `詐欺耐性 ${percent}%
+${meta.title}
+あと${remain}回で騙される可能性
+苦手分野：${weak}
+${state.hard ? '巧妙な詐欺に対して、あなたがどこまで見抜けるかの結果です。' : '日常的な詐欺リスクに対する現在の判断力です。'}
+#詐欺耐性チェッカー`;
+  renderAwards(percent);
+  playResultSE(percent);
+  if (activeQuestions.length > 0 && state.score === activeQuestions.length) launchConfetti();
+}
+
+function nextQuestion() {
+  state.index += 1;
+  if (state.index >= activeQuestions.length) {
+    renderResult();
+    return;
+  }
+  renderQuestion();
+}
+
+function resetQuiz() {
+  activeQuestions = [];
+  state = { mode: null, index: 0, score: 0, wrongCategories: [], answered: false, length: 10, hard: false };
+  el.quizCard.classList.add('hidden');
+  el.resultCard.classList.add('hidden');
+  el.startCard.classList.remove('hidden');
+  updateFixedAds();
+}
+
+function copyResult() {
+  const text = el.sharePreviewBody.textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    el.shareBtn.textContent = 'コピーしました';
+    setTimeout(() => { el.shareBtn.textContent = '結果をコピー'; }, 1500);
+  }).catch(() => {
+    alert('コピーに失敗しました');
+  });
+}
+
+el.modeButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    startQuiz(btn.dataset.mode, Number(btn.dataset.length || 10), btn.dataset.hard === '1');
+  });
+});
+
+el.answerButtons.forEach((btn) => {
+  btn.addEventListener('click', () => answerQuestion(btn.dataset.answer));
+});
+
+el.nextBtn.addEventListener('click', nextQuestion);
+el.retryBtn.addEventListener('click', resetQuiz);
+el.shareBtn.addEventListener('click', copyResult);
+updateFixedAds();
+
+window.addEventListener('resize', () => {
+  const canvas = el.confettiCanvas;
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+</body>
+</html>
